@@ -6,7 +6,7 @@
 
 *Earlier report versions (the pre-execution 6-page report and the 15-page draft) were removed from the working tree and remain preserved in Git history (`31428ed`, `8e5ed6e`, `bf1d423`, `c56d16f`).*
 
-## Verification against the executed final notebook (`2026-11-30`)
+## Verification against the executed final notebook (`2026-12-10`)
 
 * **Length and identity:** exactly 6 pages (`1 / 6` to `6 / 6`); authored by **Yash Raj (`23f2004827`)**, IIT Madras BS (BSDA2001P, T3-2026).
 * **Consistent with [`notebooks/DL-23f2004827-notebook-t32026-final.ipynb`](../notebooks/DL-23f2004827-notebook-t32026-final.ipynb) and [`experiments/2026-12-10_final_two_fold_run/`](../experiments/2026-12-10_final_two_fold_run/):**

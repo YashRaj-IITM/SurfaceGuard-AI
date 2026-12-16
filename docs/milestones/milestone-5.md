@@ -1,21 +1,21 @@
 # milestone-5 (retrospective snapshot)
 
-> **This branch was created on 2026-11-30**, built on `milestone-4`. It did not exist during development.
+> **This branch was created on 2026-12-10 (UTC)**, built on `milestone-4`. It did not exist during development.
 > Commit dates are the real snapshot dates.
 
 No separate executed notebook or report exists for this milestone. The relevant genuine evidence is the
 2026-11-30 Kaggle run already on `milestone-3` (per-class threshold / min-area / presence-gate tuning and 4-view TTA in its outputs).
 
-## Reconstructed milestone notebook (added 2026-11-30)
+## Reconstructed milestone notebook (added 2026-12-10)
 
-[`notebooks/milestone-5.ipynb`](../../notebooks/milestone-5.ipynb) is a **retrospective reconstruction** built on 2026-11-30 from
-verbatim cells of the final consolidated notebook, plus a few cells marked `added-2026-11-30`. It was not
+[`notebooks/milestone-5.ipynb`](../../notebooks/milestone-5.ipynb) is a **retrospective reconstruction** built on 2026-12-10 from
+verbatim cells of the final consolidated notebook, plus a few cells marked `added-2026-12-10`. It was not
 executed and is not the original milestone submission. Requirement coverage is in
 [`docs/milestones/README.md`](README.md) on `main`.
 
-## Evidence from the executed final notebook (Kaggle run of 2026-11-30)
+## Evidence from the executed final notebook (Kaggle run of 2026-12-10)
 
-The final notebook was executed on Kaggle on 2026-11-30 (10:39-18:52 UTC, all cells completed). Its saved
+The final notebook was executed on Kaggle on 2026-12-10 (10:39-18:52 UTC, all cells completed). Its saved
 outputs are evidence for this milestone; they are **not** copied into the reconstructed milestone notebook,
 which stays unexecuted. Links resolve on `main`.
 

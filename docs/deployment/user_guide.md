@@ -1,6 +1,16 @@
 # SurfaceGuard AI — Illustrated Deployment User Guide
 
 **Live Space:** https://huggingface.co/spaces/YashRaj1812/SurfaceGuard-AI  
+
+> **Note (2026-12-16).** The layout sketch in section 1 shows the original interface. The values in it (for example
+> `1.24 s on CUDA`, `1842` px) are illustrative, not measurements. The live Space has run the 2-fold ensemble since
+> commit `2344ea2` (2026-12-10 20:26 UTC), so the single-fold remarks below are historical.
+>
+> **Note (2026-12-16, interface).** `deployment/app.py` in this repository now contains the inspection-workstation
+> interface described in the README's Deployment section (aligned source/prediction strips, overlay / mask-only /
+> original views, union area, measured time, synthetic illustrative examples). The API in section 3 is unchanged.
+> Sections 1–2 describe the earlier interface and are kept as a record of it.
+
 **Application source:** `deployment/app.py` (Gradio `6.33.0`, Python `3.12.12`, Hugging Face ZeroGPU `zero-a10g`)
 
 ---

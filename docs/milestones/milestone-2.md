@@ -11,16 +11,16 @@
 Both files are identical to the copies on `main`. No W&B run was recorded for this notebook, and no
 milestone-2 report exists, so none is included.
 
-## Reconstructed milestone notebook (added 2026-11-30)
+## Reconstructed milestone notebook (added 2026-12-10)
 
-[`notebooks/milestone-2.ipynb`](../../notebooks/milestone-2.ipynb) is a **retrospective reconstruction** built on 2026-11-30 from
-verbatim cells of the final consolidated notebook, plus a few cells marked `added-2026-11-30`. It was not
+[`notebooks/milestone-2.ipynb`](../../notebooks/milestone-2.ipynb) is a **retrospective reconstruction** built on 2026-12-10 from
+verbatim cells of the final consolidated notebook, plus a few cells marked `added-2026-12-10`. It was not
 executed and is not the original milestone submission. Requirement coverage is in
 [`docs/milestones/README.md`](README.md) on `main`.
 
-## Evidence from the executed final notebook (Kaggle run of 2026-11-30)
+## Evidence from the executed final notebook (Kaggle run of 2026-12-10)
 
-The final notebook was executed on Kaggle on 2026-11-30 (10:39-18:52 UTC, all cells completed). Its saved
+The final notebook was executed on Kaggle on 2026-12-10 (10:39-18:52 UTC, all cells completed). Its saved
 outputs are evidence for this milestone; they are **not** copied into the reconstructed milestone notebook,
 which stays unexecuted. Links resolve on `main`.
 

@@ -2,7 +2,7 @@
 
 **Scope:** Analysis grounded strictly in executed experiment logs (`experiments/2026-11-18_unet_resnet34_baseline/summary.md`, `experiments/2026-11-30_three_model_comparison/model_comparison_holdout.csv`), `params.json`, and `reports/SurfaceGuard_AI_23f2004827_Report.pdf`.
 
-## Update from the executed final run (2026-11-30)
+## Update from the executed final run (2026-12-10)
 
 Sections 1-3 below analyse the earlier runs (2026-11-18 and 2026-11-30). The final run
 (`experiments/2026-12-10_final_two_fold_run/`) trained longer (22 / 10 / 10 epochs) and improved every model on

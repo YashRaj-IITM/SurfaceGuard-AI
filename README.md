@@ -23,7 +23,7 @@ This public repository is a snapshot of the existing IIT Madras course project. 
 ```
 notebooks/
   DL-23f2004827-notebook-t32026-final.ipynb   consolidated final pipeline, executed on Kaggle 2026-12-10 (with outputs)
-  milestone-1.ipynb ... milestone-5.ipynb     per-milestone reconstructions (2026-11-30) of the final notebook
+  milestone-1.ipynb ... milestone-5.ipynb     per-milestone reconstructions (2026-12-10) of the final notebook
   kaggle_runs/                                executed Kaggle notebooks, unmodified, with outputs
 src/train.py, src/inference.py                entry points at the paths the course guidelines suggest
 src/surfaceguard/                             modular version of the notebook pipeline
@@ -59,7 +59,7 @@ tests/                                        unit, regression, validation and d
 | Reproducibility | [Checklist](docs/reproducibility/reproducibility_checklist.md) · [Experiment log](experiments/README.md) · [Development history](DEVELOPMENT_HISTORY.md) |
 | Security | [Credential, deserialization and dependency audit](docs/security/security_and_dependency_audit.md) |
 | Development timeline | [Dates and independent evidence](#development-timeline) |
-| Milestones (course Section 8) | [Requirement mapping](docs/milestones/README.md) · notebooks: [1](notebooks/milestone-1.ipynb) · [2](notebooks/milestone-2.ipynb) · [3](notebooks/milestone-3.ipynb) · [4](notebooks/milestone-4.ipynb) · [5](notebooks/milestone-5.ipynb) (reconstructed 2026-11-30) |
+| Milestones (course Section 8) | [Requirement mapping](docs/milestones/README.md) · notebooks: [1](notebooks/milestone-1.ipynb) · [2](notebooks/milestone-2.ipynb) · [3](notebooks/milestone-3.ipynb) · [4](notebooks/milestone-4.ipynb) · [5](notebooks/milestone-5.ipynb) (reconstructed 2026-12-10) |
 
 ## Course repository guidelines
 
@@ -74,14 +74,18 @@ How this repository maps to the [official sample repository](https://github.com/
 | Updated report | [`reports/SurfaceGuard_AI_23f2004827_Report.pdf`](reports/SurfaceGuard_AI_23f2004827_Report.pdf) (exact 6-page final report); verification & provenance notes in [`reports/README.md`](reports/README.md) |
 | Deployment scripts | [`deployment/`](deployment/) (identical to the live Space) |
 | `models/`, `requirements.txt`, `.gitignore` | present; weights are git-ignored and documented in [`models/README.md`](models/README.md) |
-| Milestone notebooks and branches for all five course milestones, kept after merging | `notebooks/milestone-{1..5}.ipynb` and branches `milestone-1` to `milestone-5`, merged into `main`, **all created retrospectively on 2026-11-30** (see below and the [mapping](docs/milestones/README.md)) |
+| Milestone notebooks for all five course milestones | `notebooks/milestone-{1..5}.ipynb`, **created retrospectively on 2026-12-10** (see below and the [mapping](docs/milestones/README.md)). The `milestone-1` to `milestone-5` branches belong to the original course repository and are **not part of this public snapshot**, which has a single commit on `main`. |
 
 **About the milestone branches.** The project was developed in Kaggle notebooks and committed to this
 repository afterwards, so milestone work was not done on separate branches at the time. To make the milestone
-structure inspectable, `milestone-1` to `milestone-5` were created on 2026-11-30 from the
-original 2026-10-20 repository structure. They contain only authentic, unmodified artifacts with their own
+structure inspectable, `milestone-1` to `milestone-5` were created in the original course repository on
+2026-12-10 (about 19:40 UTC; 2026-12-11 01:10 IST) from the original 2026-10-20 repository structure. They contain only authentic, unmodified artifacts with their own
 evidence of date: the Kaggle runs of 2026-10-20, 2026-11-18 and 2026-11-30 and the records extracted from them.
-Commit dates on these branches are the real (2026-11-30) dates; no history was backdated. The milestone notebooks
+*Correction (2026-12-16):* an earlier version of this paragraph said the branch commit dates were real and that no
+history was backdated. Local Git records contradict this: the pre-rewrite references show the branches were created on
+2026-12-11 01:09–01:10 IST, while later copies of the same branches carry author and committer dates of 2026-11-16 to
+2026-11-18. Those later dates are not creation dates. Neither the branches nor that history are in this public
+repository. The milestone notebooks
 are reconstructions built from verbatim cells of the final notebook (not executed, no outputs). Separate milestone
 reports do not exist for this project and were not created.
 
@@ -216,7 +220,7 @@ training budget, so the comparison cannot isolate the effect of pretraining.
 
 ### Kaggle leaderboard
 
-The author supplied a Kaggle submission-history screenshot showing a score of **0.69551** for version 14, marked complete after the competition deadline. This is a separately recorded evaluation, not an official placement or a verified score for the December 10 notebook. The original competition ran October 3–December 1, 2026.
+The author supplied a Kaggle submission-history screenshot showing a score of **0.69551** for version 14, marked complete after the competition deadline. This is a separately recorded evaluation, not an official placement or a verified score for the December 10 notebook. The screenshot is not stored in this repository, and the notebook version behind version 14 is not identified, so the score is not attributed to the deployed two-fold ensemble. The original competition ran October 3–December 1, 2026.
 
 Leaderboard scores are not printed by any notebook. The table below is taken from the technical report
 (§6.2), which records them from the Kaggle submission history.
@@ -240,13 +244,29 @@ See [`experiments/2026-11-18_unet_resnet34_baseline/summary.md`](experiments/202
 The Gradio app in [`deployment/`](deployment/) is deployed as a Hugging Face Space on ZeroGPU:
 **https://huggingface.co/spaces/YashRaj1812/SurfaceGuard-AI**
 
-You upload a grayscale surface image. The app shows the predicted masks as a colour overlay, a per-class
-table (detected or not, area, presence probability) and the RLE strings in competition format. It loads the
-fold checkpoints and the tuned `params*.json` from the Space; these are not stored in this repository
-(see [`models/README.md`](models/README.md)).
+You upload a grayscale surface strip. The app returns the predicted masks, a per-class table (detected or not,
+area, image-level score) and the RLE strings in competition format. It loads the fold checkpoints and the tuned
+`params*.json` from the Space; these are not stored in this repository (see [`models/README.md`](models/README.md)).
 
-The live Space currently serves a single fold-0 U-Net (`unet_r34_fold0.pt`, tuned `params.json`), not the
-2-fold ensemble. To run the app locally, download the checkpoints and verify them as described in
+The interface in this repository (product work of 2026-12-16, after the original research) is an inspection
+workstation built around the same `segment` function: the source strip and the prediction are shown on one
+800 × 128 grid with a pixel ruler; the prediction can be viewed as an overlay, as masks only (with per-class hatch
+patterns) or as the original, with adjustable opacity, contours and labels. These views are drawn from the masks
+decoded from the returned RLE, so changing them never re-runs the model. The outcome panel reports the union area
+of all detected classes, the measured inference time and the model/view configuration, and states plainly when no
+region met the detection criteria. The three examples offered in the app are synthetic strips generated by
+[`scripts/make_illustrative_examples.py`](scripts/make_illustrative_examples.py), because the competition images
+may not be redistributed; the model's output on them is a genuine prediction but says nothing about accuracy. The
+public API (`/segment`: image, TTA, both folds → overlay, summary, table, RLE) is unchanged. Until the Space is
+redeployed, the live Space serves the earlier interface with the same model and API.
+
+Since Space commit `2344ea2` (2026-12-10 20:26 UTC) the live Space serves the **2-fold U-Net ensemble**
+(`unet_r34_fold0.pt`, `unet_r34_fold1.pt`, `params_2model.json`; `params.json` lists both folds, tuned on 4,558
+out-of-fold images with the thresholds of the final run) on ZeroGPU hardware (`zero-a10g`, per the Hugging Face API on
+2026-12-16). Between 15:17 and 20:26 UTC that day it served the single fold-0 model. **No independent evaluation
+score exists for the deployed ensemble:** its 0.7431 is the in-sample tuned out-of-fold score, and the 0.7430 holdout
+score belongs to the single fold-0 model. Measured latencies in this repository are local CPU benchmarks of fold 0
+only; ZeroGPU latency has not been benchmarked. To run the app locally, download the checkpoints and verify them as described in
 [`docs/local_deployment.md`](docs/local_deployment.md).
 
 ## Development timeline
@@ -260,15 +280,15 @@ dates come from the notebooks' own metadata and from W&B, both of which are inde
 | 2026-10-20 | Repository created; competition data accessed on Kaggle, dummy submission written | Kaggle papermill metadata in [`2026-10-20_dataset_listing.ipynb`](notebooks/kaggle_runs/2026-10-20_dataset_listing.ipynb) (run ~15:49 UTC) | `d901e7c`, `c29d752`, `1e6d4b0` (made on this date) |
 | 2026-11-18 | U-Net ResNet34 baseline, 20 epochs, first full training run and submission | Cell execution timestamps 08:38 to 11:03 UTC in [`2026-11-18_unet_resnet34_baseline.ipynb`](notebooks/kaggle_runs/2026-11-18_unet_resnet34_baseline.ipynb); [summary](experiments/2026-11-18_unet_resnet34_baseline/summary.md). No W&B run was recorded for this notebook. | none on this date; added to Git on 2026-12-10 |
 | 2026-11-30 | Three-model comparison (U-Net ResNet34, ScratchUNet, FPN ResNet18), 4 h 01 min on a Tesla T4 | Kaggle papermill metadata 13:19 to 17:20 UTC in [`2026-11-30_three_model_comparison.ipynb`](notebooks/kaggle_runs/2026-11-30_three_model_comparison.ipynb); W&B runs [u695bdp4](https://wandb.ai/23f2004827-dl-genai-project/23f2004827-t32026/runs/u695bdp4), [247y4wg1](https://wandb.ai/23f2004827-dl-genai-project/23f2004827-t32026/runs/247y4wg1), [sill396o](https://wandb.ai/23f2004827-dl-genai-project/23f2004827-t32026/runs/sill396o) (timestamps kept by W&B); [records](experiments/2026-11-30_three_model_comparison/) | none on this date; added to Git on 2026-12-10 |
-| 2026-11-30 | Final consolidated notebook executed on Kaggle (10:39-18:52 UTC: three-model comparison, 2-fold U-Net, submission), technical report, Hugging Face deployment; repository organised (modular `src/`, tests, CI, docs, milestone notebooks and branches) | Papermill metadata of the [executed final notebook](notebooks/DL-23f2004827-notebook-t32026-final.ipynb); W&B runs [4t8d3093](https://wandb.ai/23f2004827-dl-genai-project/23f2004827-t32026/runs/4t8d3093), [fmnekz9v](https://wandb.ai/23f2004827-dl-genai-project/23f2004827-t32026/runs/fmnekz9v), [qpbk232z](https://wandb.ai/23f2004827-dl-genai-project/23f2004827-t32026/runs/qpbk232z), [t2nob2x5](https://wandb.ai/23f2004827-dl-genai-project/23f2004827-t32026/runs/t2nob2x5), [8mcodhtx](https://wandb.ai/23f2004827-dl-genai-project/23f2004827-t32026/runs/8mcodhtx), [mjkshe20](https://wandb.ai/23f2004827-dl-genai-project/23f2004827-t32026/runs/mjkshe20); Hugging Face Space commit `e1b8329` (15:17 UTC) | all other commits (made on this date) |
+| 2026-12-10 | Final consolidated notebook executed on Kaggle (10:39-18:52 UTC: three-model comparison, 2-fold U-Net, submission), technical report, Hugging Face deployment; repository organised (modular `src/`, tests, CI, docs, milestone notebooks and branches) | Papermill metadata of the [executed final notebook](notebooks/DL-23f2004827-notebook-t32026-final.ipynb); W&B runs [4t8d3093](https://wandb.ai/23f2004827-dl-genai-project/23f2004827-t32026/runs/4t8d3093), [fmnekz9v](https://wandb.ai/23f2004827-dl-genai-project/23f2004827-t32026/runs/fmnekz9v), [qpbk232z](https://wandb.ai/23f2004827-dl-genai-project/23f2004827-t32026/runs/qpbk232z), [t2nob2x5](https://wandb.ai/23f2004827-dl-genai-project/23f2004827-t32026/runs/t2nob2x5), [8mcodhtx](https://wandb.ai/23f2004827-dl-genai-project/23f2004827-t32026/runs/8mcodhtx), [mjkshe20](https://wandb.ai/23f2004827-dl-genai-project/23f2004827-t32026/runs/mjkshe20); Hugging Face Space commit `e1b8329` (15:17 UTC) | all other commits (made on this date) |
 
-**Evidence that development spanned more than three weeks (2026-10-20 to 2026-11-30)** that does not depend
+**Evidence that development spanned more than three weeks (2026-10-20 to 2026-12-10)** that does not depend
 on Git:
 
 * **Notebook metadata:** the three executed notebooks above are byte-for-byte copies of the Kaggle downloads,
   with their original execution timestamps (`metadata.papermill`, per-cell `metadata.execution`).
   [`experiments/README.md`](experiments/README.md) lists them.
-* **W&B:** the [project](https://wandb.ai/23f2004827-dl-genai-project/23f2004827-t32026) holds the 2026-11-30 runs with server-side timestamps.
+* **W&B:** the [project](https://wandb.ai/23f2004827-dl-genai-project/23f2004827-t32026) holds the 2026-11-30 and 2026-12-10 runs with server-side timestamps.
 * **Kaggle version history:** every saved version of the competition notebook is timestamped in the author's
   Kaggle account (*Code → notebook → Version history*); it can be shown in the viva. Public Kaggle links
   are not recorded in this repository.
@@ -276,7 +296,9 @@ on Git:
 A longer, evidence-by-evidence account (including a two-fold run on 2026-11-18 that exists only as a local
 archive and in the technical report) is in [`DEVELOPMENT_HISTORY.md`](DEVELOPMENT_HISTORY.md).
 
-**Git history disclosure:** commit timestamps are the real times the commits were made; none were backdated.
+**Git history disclosure:** this public repository is a single-commit snapshot (`1ed1ec7`, 2026-12-16). Commit
+hashes cited elsewhere in the documentation (for example `d901e7c`, `26df18a`) refer to the original course repository
+and are not in this snapshot. See the correction above about milestone-branch dates.
 The `milestone-1` to `milestone-5` branches and notebooks were created on 2026-12-10 as retrospective
 reconstructions (see [`docs/milestones/README.md`](docs/milestones/README.md)).
 

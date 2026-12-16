@@ -6,6 +6,20 @@
 > **Chronological & Forensic Note:**  
 > SurfaceGuard AI was developed and executed primarily in Kaggle notebooks between **October 20 and November 30, 2026**. In Git history, the repository contains **3 original commits on October 20, 2026**, a 51-day gap with no commits during active November experimentation, and **retrospective modularization, notebook archiving, validation, deployment, and CI commits on November 30, 2026**. No commit timestamps or notebook execution metadata were rewritten. This document separates **verified original development/execution dates** from **retrospective Git commit dates** and resolves cross-project attribution ambiguities found in local archives.
 
+> **Errata (added 2026-12-16; the original text below is kept unchanged).**
+> 1. **Final run date.** The final consolidated notebook ran on **2026-12-10**, 10:39:58–18:52:33 UTC (its
+>    `metadata.papermill`, also recorded in `experiments/2026-12-10_final_two_fold_run/provenance.json`), not on
+>    2026-11-30. The genuine 2026-11-30 run is the three-model comparison (13:19–17:20 UTC). Development therefore spans
+>    2026-10-20 to 2026-12-10. The "2026-11-30" row and the "Addendum (2026-11-30)" heading below refer to 2026-12-10.
+> 2. **Hugging Face Space.** The Space was created on 2026-12-10 at 14:36:57 UTC. It served fold 0 only from
+>    15:17 UTC (`e1b8329`) and the two-fold ensemble from 20:26 UTC (`2344ea2`).
+> 3. **Milestone branches.** Pre-rewrite references in the local clone of the original course repository record the
+>    `milestone-1` to `milestone-5` branches at 2026-12-11 01:09–01:10 IST. Later copies of the same branches carry
+>    author and committer dates of 2026-11-16 to 2026-11-18, and a `main` commit dated 2026-11-30 12:25 IST refers to
+>    the 2026-12-10 final run. Those dates are not creation dates, so the statement below that no commit was
+>    backdated does not hold for those copies. None of that history is in the public repository, which is a
+>    single-commit snapshot (`1ed1ec7`, 2026-12-16). Hashes cited below refer to the original course repository.
+
 ## Examiner quick reference
 
 Evidence that can be checked independently of Git commit dates:

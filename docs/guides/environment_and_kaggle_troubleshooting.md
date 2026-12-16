@@ -4,7 +4,7 @@
 
 ## 1. Verified Environment Matrix
 
-| Component | Kaggle Baseline (`2026-11-18`) | Kaggle 3-Model Run (`2026-11-30`) | Hugging Face Space (`2026-11-30`) | Local Verification Host (`macOS`) |
+| Component | Kaggle Baseline (`2026-11-18`) | Kaggle 3-Model Run (`2026-11-30`) | Hugging Face Space (`2026-12-10`) | Local Verification Host (`macOS`) |
 |---|---|---|---|---|
 | Python | `3.13.15` | `3.13.15` | `3.12.12` | `3.13.5` (base) / `3.13.9` (`yashenv`) |
 | PyTorch | `2.11.0+cu128` | `2.11.0+cu128` | `>=2.8` (ZeroGPU runtime) | `2.13.0` (CPU/MPS) |

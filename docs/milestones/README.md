@@ -4,8 +4,13 @@ The course defines five technical milestones (guideline document, Sept-26, Secti
 requirement to the reconstructed milestone notebook, the code that implements it, and the genuine historical
 evidence.
 
+> **Note (2026-12-16).** The `milestone-1` to `milestone-5` branches are not part of the public repository
+> snapshot; they belong to the original course repository. The dates here were corrected from 2026-11-30 to 2026-12-10
+> to match the `added-2026-12-10` markers inside the milestone notebooks and the final notebook's papermill metadata.
+> See the correction in the main README about later rewritten branch dates.
+
 **About the milestone notebooks and branches.** `notebooks/milestone-{1..5}.ipynb` and the branches
-`milestone-1` to `milestone-5` were **created retrospectively on 2026-11-30**. They are not the original
+`milestone-1` to `milestone-5` were **created retrospectively on 2026-12-10 (UTC)**. They are not the original
 milestone submissions. Each notebook is built from **verbatim** cells of the final consolidated notebook
 (`notebooks/DL-23f2004827-notebook-t32026-final.ipynb`, unchanged), in their original order, plus a short
 driver cell and, in milestone 1, clearly marked analysis cells added on 2026-12-10. The notebooks were
@@ -19,7 +24,7 @@ Genuine executed runs, with their original outputs and metadata, are kept separa
 | 2. Segmentation pipeline & first submission (Oct 28) | [milestone-2.ipynb](../../notebooks/milestone-2.ipynb) | [milestone-2.md](milestone-2.md) | [2026-11-18 baseline run](../../notebooks/kaggle_runs/2026-11-18_unet_resnet34_baseline.ipynb), [summary](../../experiments/2026-11-18_unet_resnet34_baseline/summary.md) |
 | 3. Transfer learning & stronger models (Nov 4) | [milestone-3.ipynb](../../notebooks/milestone-3.ipynb) | [milestone-3.md](milestone-3.md) | [2026-11-30 three-model run](../../notebooks/kaggle_runs/2026-11-30_three_model_comparison.ipynb), [records](../../experiments/2026-11-30_three_model_comparison/) |
 | 4. Training improvements & optimization (Nov 11) | [milestone-4.ipynb](../../notebooks/milestone-4.ipynb) | [milestone-4.md](milestone-4.md) | 2026-11-30 run: [per-epoch history](../../experiments/2026-11-30_three_model_comparison/history.json) |
-| 5. Post-processing & ensembling (Nov 18) | [milestone-5.ipynb](../../notebooks/milestone-5.ipynb) | [milestone-5.md](milestone-5.md) | [Executed final notebook](../../notebooks/DL-23f2004827-notebook-t32026-final.ipynb) (2-fold TTA & OOF, `2026-11-30`), [final run records](../../experiments/2026-11-30_final_two_fold_run/), and [technical report](../../reports/SurfaceGuard_AI_23f2004827_Report.pdf) |
+| 5. Post-processing & ensembling (Nov 18) | [milestone-5.ipynb](../../notebooks/milestone-5.ipynb) | [milestone-5.md](milestone-5.md) | [Executed final notebook](../../notebooks/DL-23f2004827-notebook-t32026-final.ipynb) (2-fold TTA & OOF, `2026-12-10`), [final run records](../../experiments/2026-12-10_final_two_fold_run/), and [technical report](../../reports/SurfaceGuard_AI_23f2004827_Report.pdf) |
 
 Section numbers below refer to the final notebook's headings (also kept in the milestone notebooks). The
 modular equivalents are in `src/surfaceguard/`.
@@ -33,8 +38,8 @@ modular equivalents are in `src/surfaceguard/`.
 | Defect co-occurrence | §4 co-occurrence matrix | covered |
 | Pixel-level spatial overlap between classes | added cell (a) | **added 2026-12-10**, not in the final notebook |
 | Aspect-ratio distortion | added cell (b) | **added 2026-12-10** |
-| Intensity vs texture defects | added cell (c): intensity difference and 5x5 local-std ratio inside vs outside masks | **added 2026-11-30** |
-| Naive Dice vs competition metric | §6 `score_from_stats`; added demo cell | covered; demo **added 2026-11-30** |
+| Intensity vs texture defects | added cell (c): intensity difference and 5x5 local-std ratio inside vs outside masks | **added 2026-12-10** |
+| Naive Dice vs competition metric | §6 `score_from_stats`; added demo cell | covered; demo **added 2026-12-10** |
 | Minimum-area noise filtering | §6 `MIN_AREAS` grid; added cell (d) area percentiles | covered |
 | Stratified train/validation split | §5 `StratifiedKFold` on the 4-bit defect pattern, calibration/holdout halves | covered |
 | Starter baseline; decision thresholds | threshold effect: added demo on ground truth; starter *model*: milestone 2 and the genuine 2026-11-18 run | **partial**: no starter model in milestone-1 |

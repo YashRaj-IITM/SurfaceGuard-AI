@@ -51,7 +51,7 @@
 
 ## 4. Known Reproducibility Gaps (Explicitly Disclosed)
 
-- [x] **Final consolidated notebook executed (resolved 2026-11-30):** `notebooks/DL-23f2004827-notebook-t32026-final.ipynb` is now the executed Kaggle run of 2026-11-30 (outputs and metadata intact); results are extracted reproducibly by `scripts/extract_final_run.py` into `experiments/2026-12-10_final_two_fold_run/`.
+- [x] **Final consolidated notebook executed (run 2026-12-10, added to the original repository 2026-12-11 in `8723d85`):** `notebooks/DL-23f2004827-notebook-t32026-final.ipynb` is now the executed Kaggle run of 2026-11-30 (outputs and metadata intact); results are extracted reproducibly by `scripts/extract_final_run.py` into `experiments/2026-12-10_final_two_fold_run/`.
 - [ ] **Modular `src/surfaceguard/` full training run pending:** `src/surfaceguard` reproduces the final notebook and passes CPU unit tests (`tests/`) and a synthetic-data smoke run, but has not yet been executed end-to-end on the full Kaggle dataset.
 - [ ] **Two-fold HF deployment incomplete:** Live Space `YashRaj1812/SurfaceGuard-AI` currently serves 1 fold (`unet_r34_fold0.pt` + `params.json`); `unet_r34_fold1.pt` and `params_2model.json` are not yet uploaded.
 - [ ] **Earlier leaderboard provenance (`0.6838` / `0.68377`):** The pre-execution v1 report (Git history `31428ed`, §6.2) notes that the generating checkpoint for the `0.68377` CSV is not established, while [`reports/README.md`](../../reports/README.md) clarifies that the canonical 6-page report's `0.6838` (OOF `0.7313`) Kaggle score belongs to an earlier `2026-11-18` two-fold run rather than the `2026-12-10` run (`0.7431` OOF).

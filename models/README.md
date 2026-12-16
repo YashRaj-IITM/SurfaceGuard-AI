@@ -19,13 +19,16 @@ To run the Hugging Face Space (`deployment/`), upload the fold checkpoints and t
 Retrieval and verification steps (from the Space or a Kaggle run) are in
 [`docs/local_deployment.md`](../docs/local_deployment.md).
 
-## Checkpoints of the final run (2026-11-30)
+## Checkpoints of the final run (2026-12-10)
 
 The executed final notebook produced `unet_r34_fold0.pt`, `unet_r34_fold1.pt`, `scratch_unet.pt`, `fpn_r18.pt`
 and `params.json` / `params_1model.json` / `params_2model.json` in its Kaggle output (results in
 [`experiments/2026-12-10_final_two_fold_run/`](../experiments/2026-12-10_final_two_fold_run/)). The 2-fold
 parameters are thresholds 0.20 / 0.10 / 0.30 / 0.30, minimum areas 50 / 100 / 100 / 100, presence gates 0.
 
-**Deployment status is unchanged:** the Hugging Face Space still serves only the single-fold checkpoint
-uploaded earlier on 2026-12-10 (`params.json` with 2,279 OOF images). It has not been updated with this run's
-two-fold checkpoints, and no test of a two-fold deployment has been done.
+**Deployment status (corrected 2026-12-16):** an earlier version of this note said the Space still served only the
+single-fold checkpoint. That was true only between Space commits `e1b8329` (15:17 UTC) and `2344ea2` (20:26 UTC) on
+2026-12-10. Since `2344ea2` the Space holds `unet_r34_fold1.pt` and `params_2model.json`, and its `params.json`
+lists both folds (4,558 OOF images, the final run's thresholds), per the Hugging Face API. On 2026-12-16 the
+downloaded two-fold artifacts were run locally on CPU for functional checks only. The live two-fold Space has not
+been re-verified, and no independent score exists for the ensemble.

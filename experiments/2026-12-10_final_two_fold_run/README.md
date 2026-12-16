@@ -1,7 +1,7 @@
-# 2026-11-30: final run of the consolidated notebook (Kaggle, Tesla T4, 8 h 12 min)
+# 2026-12-10: final run of the consolidated notebook (Kaggle, Tesla T4, 8 h 12 min)
 
 Source: [`notebooks/DL-23f2004827-notebook-t32026-final.ipynb`](../../notebooks/DL-23f2004827-notebook-t32026-final.ipynb),
-executed on Kaggle 2026-11-30 10:39:58 to 18:52:33 UTC (papermill metadata), all cells completed, no errors.
+executed on Kaggle 2026-12-10 10:39:58 to 18:52:33 UTC (papermill metadata), all cells completed, no errors.
 Every file here was parsed from its saved outputs by
 [`scripts/extract_final_run.py`](../../scripts/extract_final_run.py); nothing was recomputed.
 

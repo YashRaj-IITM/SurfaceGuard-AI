@@ -1,4 +1,4 @@
-"""Extract experiment records from the executed final notebook (Kaggle run of 2026-11-30).
+"""Extract experiment records from the executed final notebook (Kaggle run of 2026-12-10).
 
     python scripts/extract_final_run.py notebooks/DL-23f2004827-notebook-t32026-final.ipynb \
         experiments/2026-12-10_final_two_fold_run

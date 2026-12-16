@@ -7,6 +7,11 @@ fetched before the app can run locally.
 
 ## 1. What the live Space serves
 
+> **Update (2026-12-16, Hugging Face API).** The table below describes the Space between 15:17 and 20:26 UTC on
+> 2026-12-10. Since commit `2344ea2` (2026-12-10 20:26 UTC) the Space also holds `unet_r34_fold1.pt` and
+> `params_2model.json`, and its `params.json` lists both folds (4,558 OOF images, objective `pooled`). The deployed
+> app therefore runs the **2-fold ensemble** by default. The single-fold description below is historical.
+
 As of 2026-12-10 the Space contains (checked with the Hugging Face API):
 
 | File | Size | Contents |

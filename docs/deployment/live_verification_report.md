@@ -1,5 +1,20 @@
 # Live Hugging Face Deployment Verification Report
 
+> **Errata (added 2026-12-16; the report body below is unchanged historical evidence).**
+> 1. **Timestamp.** The verification timestamp `2026-11-30T17:19Z–17:31Z` cannot be correct. According to the Hugging
+>    Face API, the Space was created on 2026-12-10 at 14:36:57 UTC (commit `67635d7`), and the report itself cites
+>    `lastModified: 2026-12-10T15:17:22Z`. The observations match the Space as it was between commits `e1b8329`
+>    (2026-12-10 15:17 UTC) and `2344ea2` (2026-12-10 20:26 UTC). The exact time of verification is not recorded elsewhere.
+> 2. **Single-fold status.** This report is superseded by Space commit `2344ea2` (2026-12-10 20:26 UTC, "Deploy final
+>    two-fold ResNet34 ensemble with calibrated thresholds"). Since then the Space has held `unet_r34_fold1.pt` and
+>    `params_2model.json`, and its `params.json` lists both folds (4,558 OOF images, all presence gates 0). The statement
+>    in finding 4 that the Space served a single fold "as of 2026-12-11" contradicts that commit.
+> 3. **Thresholds.** The `params.json` values quoted in section 2 (including `defect_b cls_thr=0.2`) are the earlier
+>    single-fold calibration (2,279 OOF images). They are not the current deployed values (0.20 / 0.10 / 0.30 / 0.30,
+>    minimum areas 50 / 100 / 100 / 100, presence gates 0).
+> 4. **Scope.** The latencies below were measured on the live ZeroGPU Space and include upload and queueing. They are not
+>    comparable with the local CPU benchmark in `experiments/2026-12-10_inference_benchmark_cpu/`.
+
 **Target Space:** https://huggingface.co/spaces/YashRaj1812/SurfaceGuard-AI  
 **Direct Space Runtime Host:** https://yashraj1812-surfaceguard-ai.hf.space  
 **Verification Timestamp:** `2026-11-30T17:19Z` – `2026-11-30T17:31Z` (`22:49` – `23:01 IST`)  
