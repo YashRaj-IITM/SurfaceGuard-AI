@@ -1,0 +1,5 @@
+run,best_epoch,best_score,dice,pixel_f1,epochs_run,minutes
+unet_r34_fold0,22,0.7280,0.6165,0.6096,22,220.0
+scratch_unet,10,0.5336,0.3610,0.2556,10,18.2
+fpn_r18,9,0.6766,0.5484,0.5150,10,14.2
+unet_r34_fold1,20,0.7321,0.6242,0.6358,22,218.6

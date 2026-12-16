@@ -1,0 +1,53 @@
+{
+  "source": {
+    "checkpoints": [
+      "unet_r34_fold0.pt"
+    ]
+  },
+  "parameters_m_per_model": 24.55,
+  "input_hw": [
+    128,
+    800
+  ],
+  "environment": {
+    "python": "3.13.5",
+    "torch": "2.15.0",
+    "platform": "macOS-26.3-arm64-arm-64bit-Mach-O",
+    "processor": "arm",
+    "cpu_count": 8,
+    "torch_threads": 4,
+    "device": "cpu"
+  },
+  "results": [
+    {
+      "models": 1,
+      "tta": false,
+      "forward_passes_per_image": 1,
+      "batch_size": 1,
+      "iters": 10,
+      "warmup": 2,
+      "batch_ms_mean": 1215.2375250007026,
+      "batch_ms_p50": 1039.7298335010419,
+      "batch_ms_p95": 2033.9910893995677,
+      "ms_per_image": 1215.2375250007026,
+      "images_per_s": 0.8228843986688297,
+      "peak_memory_mb": 908.859375,
+      "memory_kind": "process_peak_rss"
+    },
+    {
+      "models": 1,
+      "tta": true,
+      "forward_passes_per_image": 4,
+      "batch_size": 1,
+      "iters": 10,
+      "warmup": 2,
+      "batch_ms_mean": 4966.88468759894,
+      "batch_ms_p50": 4653.8607084985415,
+      "batch_ms_p95": 7012.773862647736,
+      "ms_per_image": 4966.88468759894,
+      "images_per_s": 0.20133344397882802,
+      "peak_memory_mb": 987.28125,
+      "memory_kind": "process_peak_rss"
+    }
+  ]
+}

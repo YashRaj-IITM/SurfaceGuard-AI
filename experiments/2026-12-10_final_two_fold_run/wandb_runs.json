@@ -1,0 +1,34 @@
+{
+  "environment": {
+    "run_id": "2fgp84ga",
+    "url": "https://wandb.ai/23f2004827-dl-genai-project/23f2004827-t32026/runs/2fgp84ga"
+  },
+  "unet_r34_fold0": {
+    "run_id": "4t8d3093",
+    "url": "https://wandb.ai/23f2004827-dl-genai-project/23f2004827-t32026/runs/4t8d3093"
+  },
+  "submission_1model": {
+    "run_id": "czegywsf",
+    "url": "https://wandb.ai/23f2004827-dl-genai-project/23f2004827-t32026/runs/czegywsf"
+  },
+  "scratch_unet": {
+    "run_id": "qpbk232z",
+    "url": "https://wandb.ai/23f2004827-dl-genai-project/23f2004827-t32026/runs/qpbk232z"
+  },
+  "fpn_r18": {
+    "run_id": "t2nob2x5",
+    "url": "https://wandb.ai/23f2004827-dl-genai-project/23f2004827-t32026/runs/t2nob2x5"
+  },
+  "model_comparison": {
+    "run_id": "8mcodhtx",
+    "url": "https://wandb.ai/23f2004827-dl-genai-project/23f2004827-t32026/runs/8mcodhtx"
+  },
+  "unet_r34_fold1": {
+    "run_id": "fmnekz9v",
+    "url": "https://wandb.ai/23f2004827-dl-genai-project/23f2004827-t32026/runs/fmnekz9v"
+  },
+  "submission_2model": {
+    "run_id": "mjkshe20",
+    "url": "https://wandb.ai/23f2004827-dl-genai-project/23f2004827-t32026/runs/mjkshe20"
+  }
+}

@@ -1,0 +1,4 @@
+model,epochs,wandb_id,score,fg_dice,macro_pixel_f1,pixel_accuracy,macro_presence_f1,presence_accuracy
+U-Net ResNet34 (pretrained),22,4t8d3093,0.7430,0.6404,0.6439,0.9961,0.7206,0.9375
+ScratchUNet (scratch),10,qpbk232z,0.5472,0.3828,0.2536,0.9817,0.5085,0.8237
+FPN ResNet18 (pretrained),10,t2nob2x5,0.6936,0.5715,0.5801,0.9955,0.6885,0.9228

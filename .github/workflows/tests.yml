@@ -1,0 +1,55 @@
+# Lightweight CI: syntax checks and unit tests on CPU. No competition data, no GPU,
+# no pretrained-weight downloads (all tests build models with random weights).
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install CPU-only dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+          pip install segmentation-models-pytorch==0.6.0 opencv-python-headless numpy pandas scikit-learn tqdm pytest
+
+      - name: Syntax check
+        run: python -m compileall -q src scripts tests deployment
+
+      - name: Notebook JSON check
+        run: |
+          python - <<'PY'
+          import ast, glob, json
+          for path in glob.glob("notebooks/**/*.ipynb", recursive=True):
+              nb = json.load(open(path))
+              for i, cell in enumerate(nb["cells"]):
+                  if cell["cell_type"] == "code":
+                      lines = cell["source"]
+                      if isinstance(lines, str):  # nbformat allows one string instead of a list
+                          lines = lines.splitlines(keepends=True)
+                      src = "".join(l for l in lines if not l.lstrip().startswith(("!", "%")))
+                      ast.parse(src, f"{path}#cell{i}")
+              print("ok", path)
+          PY
+
+      - name: Unit tests
+        env:
+          PYTHONPATH: src
+        run: python -m pytest -q

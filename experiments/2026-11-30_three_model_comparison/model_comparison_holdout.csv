@@ -1,0 +1,4 @@
+model,run_id,wandb_status,pretrained,epochs,cal_proxy,proxy,foreground_dice,fp_area_score,empty_accuracy,macro_pixel_f1,macro_presence_f1,presence_recall_defect_a,pixel_f1_defect_a,presence_recall_defect_b,pixel_f1_defect_b,presence_recall_defect_c,pixel_f1_defect_c,presence_recall_defect_d,pixel_f1_defect_d,pixel_accuracy
+Unet_resnet34_up2,u695bdp4,online,True,8,0.643374,0.650362,0.515448,0.997325,0.900833,0.485443,0.639624,0.757009,0.408394,0.774194,0.310756,0.870732,0.629189,0.882353,0.593433,0.99266
+ScratchUNet_custom_up1,247y4wg1,online,False,5,0.465015,0.46661,0.2858,0.95157,0.762363,0.132906,0.436272,0.523364,0.089834,0.387097,0.074953,0.970732,0.16895,0.870588,0.197886,0.93281
+FPN_resnet18_up1,sill396o,online,True,3,0.632418,0.640576,0.508374,0.996841,0.853462,0.43123,0.557729,0.626168,0.348366,0.677419,0.154955,0.946341,0.582574,0.858824,0.639024,0.99111

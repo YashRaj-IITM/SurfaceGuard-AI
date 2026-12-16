@@ -1,0 +1,101 @@
+[
+  {
+    "models": [
+      "unet_r34_fold0"
+    ],
+    "oof_images": 2279,
+    "objective": "pooled",
+    "oof_tuned": {
+      "score": 0.7444,
+      "fg_dice": 0.6413,
+      "fp_score": 0.9995,
+      "empty_acc": 0.956,
+      "macro_pixel_f1": 0.6395
+    },
+    "params": {
+      "defect_a": {
+        "thr": 0.2,
+        "min_area": 50,
+        "cls_thr": 0.0
+      },
+      "defect_b": {
+        "thr": 0.15,
+        "min_area": 100,
+        "cls_thr": 0.0
+      },
+      "defect_c": {
+        "thr": 0.35,
+        "min_area": 50,
+        "cls_thr": 0.0
+      },
+      "defect_d": {
+        "thr": 0.25,
+        "min_area": 100,
+        "cls_thr": 0.0
+      }
+    },
+    "note": "tuned on these out-of-fold images: optimistic, not independent",
+    "predicted_test_defect_rate": {
+      "defect_a": 0.148,
+      "defect_b": 0.073,
+      "defect_c": 0.413,
+      "defect_d": 0.326
+    }
+  },
+  {
+    "models": [
+      "unet_r34_fold0",
+      "unet_r34_fold1"
+    ],
+    "oof_images": 4558,
+    "objective": "pooled",
+    "oof_tuned": {
+      "score": 0.7431,
+      "fg_dice": 0.6396,
+      "fp_score": 0.9994,
+      "empty_acc": 0.9543,
+      "macro_pixel_f1": 0.6379
+    },
+    "params": {
+      "defect_a": {
+        "thr": 0.2,
+        "min_area": 50,
+        "cls_thr": 0.0
+      },
+      "defect_b": {
+        "thr": 0.1,
+        "min_area": 100,
+        "cls_thr": 0.0
+      },
+      "defect_c": {
+        "thr": 0.3,
+        "min_area": 100,
+        "cls_thr": 0.0
+      },
+      "defect_d": {
+        "thr": 0.3,
+        "min_area": 100,
+        "cls_thr": 0.0
+      }
+    },
+    "note": "tuned on these out-of-fold images: optimistic, not independent",
+    "predicted_test_defect_rate": {
+      "defect_a": 0.141,
+      "defect_b": 0.088,
+      "defect_c": 0.431,
+      "defect_d": 0.308
+    },
+    "wandb_summary_oof_tuned": {
+      "empty_acc": 0.95434,
+      "fg_dice": 0.63965,
+      "fp_score": 0.99938,
+      "macro_pixel_f1": 0.63794,
+      "macro_presence_f1": 0.74779,
+      "pixel_accuracy": 0.99598,
+      "pixel_f1_defect_a": 0.5345,
+      "pixel_f1_defect_b": 0.45633,
+      "pixel_f1_defect_c": 0.74881,
+      "pixel_f1_defect_d": 0.81212
+    }
+  }
+]

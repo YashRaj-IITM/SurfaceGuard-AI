@@ -1,0 +1,32 @@
+data/
+*.pth
+*.pt
+*.zip
+wandb/
+.ipynb_checkpoints/
+__pycache__/
+.env
+.DS_Store
+
+# Competition data and generated outputs (restricted dataset; regenerate on Kaggle)
+input/
+outputs/
+*.npz
+*.safetensors
+*.ckpt
+submission*.csv
+deployment/examples/
+local_*.jsonl
+
+# Python / tooling
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+*.pyc
+
+# Credentials
+.env.*
+.netrc
+kaggle.json
+*.pem

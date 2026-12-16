@@ -1,0 +1,14 @@
+{
+  "Unet_resnet34_up2": {
+    "run_id": "u695bdp4",
+    "url": "https://wandb.ai/23f2004827-dl-genai-project/23f2004827-t32026/runs/u695bdp4"
+  },
+  "ScratchUNet_custom_up1": {
+    "run_id": "247y4wg1",
+    "url": "https://wandb.ai/23f2004827-dl-genai-project/23f2004827-t32026/runs/247y4wg1"
+  },
+  "FPN_resnet18_up1": {
+    "run_id": "sill396o",
+    "url": "https://wandb.ai/23f2004827-dl-genai-project/23f2004827-t32026/runs/sill396o"
+  }
+}

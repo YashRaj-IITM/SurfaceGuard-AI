@@ -1,0 +1,10 @@
+======================================================================
+Yash Raj | 23f2004827 | total run time 08:12:28
+Submission: unet_r34_fold0 + unet_r34_fold1 | tuned out-of-fold score 0.7431 (pooled, not independent)
+Holdout (independent): unet_r34_fold0 0.7430, scratch_unet 0.5472, fpn_r18 0.6936
+  unet_r34_fold0   22 epochs |  222.9 min | selection score 0.7445 | W&B online 4t8d3093
+  scratch_unet     10 epochs |   18.7 min | selection score 0.5445 | W&B online qpbk232z
+  fpn_r18          10 epochs |   14.7 min | selection score 0.6890 | W&B online t2nob2x5
+  unet_r34_fold1   22 epochs |  221.6 min | selection score 0.7422 | W&B online fmnekz9v
+Errors: none
+======================================================================
